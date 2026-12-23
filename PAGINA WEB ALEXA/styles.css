@@ -1,0 +1,694 @@
+/* =============================================
+   LEIDY ALEXANDRA — Personal Portfolio CSS
+   Tema: Dark Elegance + Energía Azul/Blanca
+   ============================================= */
+
+/* --- VARIABLES --- */
+:root {
+  --bg-deep:        #080a0f;
+  --bg-card:        #0e1117;
+  --bg-alt:         #0b0e14;
+  --border:         rgba(255,255,255,0.07);
+  --accent:         #1e90ff;
+  --accent-glow:    rgba(30,144,255,0.25);
+  --accent-2:       #ffffff;
+  --text-main:      #e8eaf0;
+  --text-soft:      #8892a4;
+  --text-faint:     #3d4455;
+  --gold:           #c9a84c;
+  --radius:         16px;
+  --transition:     0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* --- RESET & BASE --- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background-color: var(--bg-deep);
+  color: var(--text-main);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+a { text-decoration: none; color: inherit; }
+
+img { max-width: 100%; display: block; }
+
+/* --- CURSOR PERSONALIZADO --- */
+.cursor {
+  position: fixed;
+  width: 10px; height: 10px;
+  background: var(--accent);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s;
+}
+
+.cursor-follower {
+  position: fixed;
+  width: 36px; height: 36px;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.15s ease, width 0.3s, height 0.3s, opacity 0.3s;
+  opacity: 0.5;
+}
+
+/* --- PARTÍCULAS --- */
+.particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0;
+  animation: floatUp var(--dur, 8s) linear var(--delay, 0s) infinite;
+}
+
+@keyframes floatUp {
+  0%   { opacity: 0; transform: translateY(0) scale(1); }
+  10%  { opacity: 0.4; }
+  90%  { opacity: 0.1; }
+  100% { opacity: 0; transform: translateY(-100vh) scale(0.5); }
+}
+
+/* --- ACCENT TEXT --- */
+.accent { color: var(--accent); }
+
+/* =============================================
+   PERFIL
+   ============================================= */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 80px 8% 60px;
+  position: relative;
+  z-index: 1;
+  gap: 60px;
+}
+
+/* Línea diagonal decorativa */
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0; right: 0;
+  height: 120px;
+  background: linear-gradient(to bottom right, transparent 49.5%, var(--bg-alt) 50%);
+}
+
+.hero-content { animation: fadeSlideUp 1s ease both; }
+
+.hero-tag {
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 24px;
+  opacity: 0;
+  animation: fadeSlideUp 0.8s 0.2s ease forwards;
+}
+
+.hero-name {
+  font-family: 'Playfair Display', serif;
+  line-height: 1;
+  margin-bottom: 20px;
+  opacity: 0;
+  animation: fadeSlideUp 0.8s 0.4s ease forwards;
+}
+
+.name-first {
+  display: block;
+  font-size: clamp(3rem, 7vw, 6.5rem);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--text-main);
+}
+
+.name-last {
+  display: block;
+  font-size: clamp(2.2rem, 5vw, 4.5rem);
+  font-weight: 700;
+  color: var(--accent);
+  -webkit-text-stroke: 1px var(--accent);
+}
+
+.hero-title {
+  font-size: clamp(0.8rem, 1.5vw, 1rem);
+  color: var(--text-soft);
+  letter-spacing: 0.05em;
+  margin-bottom: 32px;
+  opacity: 0;
+  animation: fadeSlideUp 0.8s 0.6s ease forwards;
+}
+
+.hero-icons {
+  font-size: 1.8rem;
+  display: flex;
+  gap: 16px;
+  margin-bottom: 40px;
+  opacity: 0;
+  animation: fadeSlideUp 0.8s 0.8s ease forwards;
+}
+
+.hero-icons span {
+  display: inline-block;
+  transition: transform 0.3s;
+  cursor: default;
+}
+
+.hero-icons span:hover { transform: scale(1.4) rotate(-5deg); }
+
+.cta-btn {
+  display: inline-block;
+  padding: 14px 36px;
+  background: transparent;
+  border: 1.5px solid var(--accent);
+  color: var(--accent);
+  border-radius: 50px;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  transition: background var(--transition), color var(--transition), box-shadow var(--transition);
+  opacity: 0;
+  animation: fadeSlideUp 0.8s 1s ease forwards;
+}
+
+.cta-btn:hover {
+  background: var(--accent);
+  color: var(--bg-deep);
+  box-shadow: 0 0 30px var(--accent-glow);
+}
+
+/* FOTO MIA */
+.hero-image-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  animation: fadeSlideUp 1s 0.5s ease forwards;
+}
+
+.photo-frame {
+  position: relative;
+  width: clamp(240px, 35vw, 400px);
+  aspect-ratio: 3/4;
+  overflow: hidden; /* Esto evita que la foto se salga */
+  border-radius: 38% 62% 53% 47% / 48% 43% 57% 52%;
+}
+
+.profile-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+  animation: morphBorder 6s ease-in-out infinite;
+}
+
+.photo-frame::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 40% 60% 55% 45% / 50% 45% 55% 50%;
+  background: linear-gradient(135deg, var(--accent), transparent, var(--gold));
+  z-index: -1;
+  animation: morphBorder 6s ease-in-out infinite;
+}
+
+.photo-frame::after {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border-radius: 38% 62% 53% 47% / 48% 43% 57% 52%;
+  border: 1px solid var(--border);
+  z-index: 1;
+  pointer-events: none;
+}
+
+@keyframes morphBorder {
+  0%, 100% { border-radius: 40% 60% 55% 45% / 50% 45% 55% 50%; }
+  33%       { border-radius: 55% 45% 40% 60% / 45% 60% 40% 55%; }
+  66%       { border-radius: 45% 55% 65% 35% / 60% 40% 60% 40%; }
+}
+
+.profile-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 38% 62% 53% 47% / 48% 43% 57% 52%;
+  animation: morphBorder 6s ease-in-out infinite;
+}
+
+/* Placeholder cuando no hay foto */
+.photo-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-card);
+  border-radius: 38% 62% 53% 47% / 48% 43% 57% 52%;
+  animation: morphBorder 6s ease-in-out infinite;
+  color: var(--text-soft);
+  gap: 8px;
+}
+
+.photo-placeholder span { font-size: 3rem; }
+.photo-placeholder p { font-size: 0.9rem; }
+.photo-placeholder small { font-size: 0.7rem; color: var(--text-faint); text-align: center; padding: 0 20px; }
+
+/* =============================================
+   SECCIONES GENERALES
+   ============================================= */
+.section {
+  padding: 100px 8%;
+  position: relative;
+  z-index: 1;
+}
+
+.section-alt { background: var(--bg-alt); }
+
+.section-inner { max-width: 1100px; margin: 0 auto; }
+.section-inner.center { text-align: center; }
+
+.section-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  color: var(--text-faint);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  margin-bottom: 48px;
+  position: relative;
+  display: inline-block;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  width: 50px;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+.section-inner.center .section-title::after {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.section-sub {
+  color: var(--text-soft);
+  font-size: 1rem;
+  margin-top: -28px;
+  margin-bottom: 48px;
+  font-style: italic;
+}
+
+/* =============================================
+   SOBRE MÍ
+   ============================================= */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.about-text p {
+  color: var(--text-soft);
+  line-height: 1.9;
+  margin-bottom: 20px;
+  font-size: 1rem;
+}
+
+.about-text strong { color: var(--text-main); }
+
+.about-cards { display: flex; flex-direction: column; gap: 16px; }
+
+.info-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+  opacity: 0;
+  transform: translateX(30px);
+}
+
+.info-card.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.info-card:hover {
+  border-color: var(--accent);
+  transform: translateX(6px);
+  box-shadow: 0 0 20px var(--accent-glow);
+}
+
+.card-icon { font-size: 1.6rem; flex-shrink: 0; }
+
+.info-card h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--text-main);
+}
+
+.info-card p {
+  font-size: 0.85rem;
+  color: var(--text-soft);
+  line-height: 1.6;
+}
+
+/* =============================================
+   PASIONES BLOQUE 2
+   ============================================= */
+.passions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.passion-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 36px 28px;
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.passion-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+  border-color: var(--accent);
+}
+
+.passion-bg {
+  position: absolute;
+  right: -10px;
+  bottom: -10px;
+  font-size: 5rem;
+  opacity: 0.06;
+  transition: opacity var(--transition), transform var(--transition);
+  user-select: none;
+}
+
+.passion-card:hover .passion-bg { opacity: 0.12; transform: scale(1.15) rotate(5deg); }
+
+.passion-content { position: relative; z-index: 1; }
+
+.passion-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  margin-bottom: 14px;
+  color: var(--text-main);
+}
+
+.passion-card p {
+  font-size: 0.9rem;
+  color: var(--text-soft);
+  line-height: 1.8;
+}
+
+/* Colores únicos por pasión */
+.passion-card.football { border-top: 2px solid #1e90ff; }
+.passion-card.travel   { border-top: 2px solid var(--gold); }
+.passion-card.dogs     { border-top: 2px solid #ff7eb3; }
+.passion-card.faith    { border-top: 2px solid #a0e4b0; }
+
+/* Galería de perros */
+.dog-gallery {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.dog-photo-slot {
+  width: 70px; height: 70px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg-alt);
+  border: 1px dashed var(--text-faint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  transition: transform 0.3s, border-color 0.3s;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.dog-photo-slot:hover { transform: scale(1.08); border-color: #ff7eb3; }
+
+.dog-photo {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+}
+
+.dog-photo-placeholder {
+  font-size: 1.8rem;
+}
+
+/* =============================================
+   GALERÍA
+   ============================================= */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.gallery-item {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.gallery-img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+
+.gallery-item:hover .gallery-img { transform: scale(1.1); }
+
+.gallery-overlay {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  background: linear-gradient(transparent, rgba(0,0,0,0.8));
+  padding: 20px 14px 14px;
+  font-size: 0.8rem;
+  color: var(--text-main);
+  transform: translateY(100%);
+  transition: transform 0.3s;
+}
+
+.gallery-item:hover .gallery-overlay { transform: translateY(0); }
+
+/* Placeholder cuando no hay foto en galería */
+.gallery-item::before {
+  content: attr(data-label);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  color: var(--text-faint);
+  text-align: center;
+  padding: 10px;
+}
+
+.gallery-note {
+  font-size: 0.78rem;
+  color: var(--text-faint);
+  font-style: italic;
+}
+
+.gallery-note code {
+  background: var(--bg-card);
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: var(--accent);
+}
+
+/* =============================================
+   CONTACTO
+   ============================================= */
+.contact-text {
+  font-size: 1.1rem;
+  color: var(--text-soft);
+  margin-bottom: 36px;
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.8;
+}
+
+.contact-links {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 60px;
+}
+
+.contact-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 30px;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border: 1.5px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-main);
+  transition: all var(--transition);
+}
+
+.contact-btn.linkedin:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--bg-deep);
+  box-shadow: 0 0 24px var(--accent-glow);
+}
+
+.contact-btn.email:hover {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--bg-deep);
+}
+
+.footer-quote {
+  border-top: 1px solid var(--border);
+  padding-top: 40px;
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  color: var(--text-faint);
+}
+
+/* =============================================
+   NAV FLOTANTE
+   ============================================= */
+.float-nav {
+  position: fixed;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 100;
+}
+
+.float-nav a {
+  width: 40px; height: 40px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  transition: all var(--transition);
+  backdrop-filter: blur(10px);
+}
+
+.float-nav a:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  transform: scale(1.15);
+}
+
+/* =============================================
+   ANIMACIONES
+   ============================================= */
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 100px 6% 60px;
+  }
+
+  .hero-image-wrapper { order: -1; }
+
+  .hero-icons { justify-content: center; }
+
+  .photo-frame {
+    width: clamp(200px, 60vw, 300px);
+  }
+
+  .about-grid { grid-template-columns: 1fr; gap: 40px; }
+
+  .passions-grid { grid-template-columns: 1fr; }
+
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .float-nav { display: none; }
+}
+
+@media (max-width: 480px) {
+  .section { padding: 70px 5%; }
+
+  .hero { padding: 80px 5% 50px; gap: 40px; }
+
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+}
